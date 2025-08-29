@@ -3,6 +3,9 @@ import java.util.Scanner;
 
 public class Contacts0 {
 
+    public static final int MAX_RECORDS = 100;
+
+    // REPL - Read Evaluate Print Loop
     public static void main(String[] args) {
         final Scanner SCANNER = new Scanner(System.in);
         System.out.println("|| ===================================================");
@@ -10,7 +13,7 @@ public class Contacts0 {
         System.out.println("|| Contacts - Version 0.0");
         System.out.println("|| Welcome to Contacts!");
         System.out.println("|| ===================================================");
-        String[][] list = new String[100][3];
+        String[][] list = new String[MAX_RECORDS][3];
         int count = 0;
         while (true) {
             System.out.print("|| " + "Enter command: ");
@@ -76,22 +79,9 @@ public class Contacts0 {
                             decodeResult[0], decodeResult[1], decodeResult[2]);
                     break;
                 case "list":
-                    String[][] toBeDisplayed = list;
-                    final StringBuilder messageAccumulator = new StringBuilder();
-                    for (int i = 0; i < count; i++) {
-                        final String[] person = toBeDisplayed[i];
-                        final int displayIndex = i + 1;
-                        messageAccumulator.append('\t').append(String.format("%1$d. ", displayIndex))
-                                .append(String.format("%1$s  Phone Number: %2$s  Email: %3$s", person[0], person[1], person[2]))
-                                .append(System.lineSeparator()).append("|| ");
-                    }
-                    String listAsString = messageAccumulator.toString();
-                    for (String m1 : new String[]{listAsString}) {
-                        System.out.println("|| " + m1);
-                    }
-                    feedback = String.format("%1$d persons found!", count);
+                    feedback = executeList(list, count);
                     break;
-                case "clear":
+            case "clear":
                     list = new String[100][3];
                     count = 0;
                     feedback = "Contacts have been cleared!";
@@ -144,6 +134,25 @@ public class Contacts0 {
                 System.out.println("|| " + m);
             }
         }
+    }
+
+    private static String executeList(String[][] list, int count) {
+        String feedback;
+        String[][] toBeDisplayed = list;
+        final StringBuilder messageAccumulator = new StringBuilder();
+        for (int i = 0; i < count; i++) {
+            final String[] person = toBeDisplayed[i];
+            final int displayIndex = i + 1;
+            messageAccumulator.append('\t').append(String.format("%1$d. ", displayIndex))
+                    .append(String.format("%1$s  Phone Number: %2$s  Email: %3$s", person[0], person[1], person[2]))
+                    .append(System.lineSeparator()).append("|| ");
+        }
+        String listAsString = messageAccumulator.toString();
+        for (String m1 : new String[]{listAsString}) {
+            System.out.println("|| " + m1);
+        }
+        feedback = String.format("%1$d persons found!", count);
+        return feedback;
     }
 
 }
